@@ -1,7 +1,7 @@
 
 # Nand2Tetris Laboratory Work
 
-Semester 3 implementations for the Nand2Tetris course at K.R. Mangalam University. This repository contains HDL chip implementations, Hack assembly programs, and a capstone project that progressively builds a complete computer from elementary logic gates.
+Semester 3 implementations for the Nand2Tetris course at K.R. Mangalam University. This repository contains HDL chip implementations, Hack assembly programs, and a completed capstone project that progressively builds a complete computer from elementary logic gates.
 
 ## Repository Contents
 
@@ -14,6 +14,7 @@ Semester 3 implementations for the Nand2Tetris course at K.R. Mangalam Universit
 | [Assembly/Basics](Assembly/Basics) | Addition, branching and looping |
 | [Assembly/IO](Assembly/IO) | Keyboard, screen and instruction formats |
 | [Capstone](Capstone) | Computer implementation, Python assembler and interactive graphics |
+| [The ZOSIMA Report](Capstone/The_ZOSIMA_Report_Sarthak_Gupta.pdf) | Final capstone report |
 
 ## Project 1 — Boolean Logic
 
@@ -54,7 +55,7 @@ These components provide data storage, memory addressing and program counter fun
 
 ## Project 4 — Computer Architecture
 
-Implementation of the major components of the Hack computer:
+Implementation of the major components of the Hack computer, corresponding to Project 5 of the official Nand2Tetris curriculum:
 
 - [CPU.hdl](Project-4/CPU.hdl) — Decodes instructions, performs ALU operations, manages registers and controls program execution.
 - [Memory.hdl](Project-4/Memory.hdl) — Integrates RAM, screen memory and keyboard memory.
@@ -78,30 +79,34 @@ Implementation of the major components of the Hack computer:
 
 The [Capstone](Capstone) project combines computer architecture, assembly language and Python programming to demonstrate a working Hack computer system.
 
+**Final Report:** [The ZOSIMA Report — Sarthak Gupta](Capstone/The_ZOSIMA_Report_Sarthak_Gupta.pdf)
+
 ### Part A — Building the Computer
 
 [View Part A](Capstone/PART-A)
 
 Implementation and testing of:
 
-- `CPU.hdl`
-- `Memory.hdl`
-- `Computer.hdl`
+- [CPU.hdl](Capstone/PART-A/CPU.hdl)
+- [Memory.hdl](Capstone/PART-A/Memory.hdl)
+- [Computer.hdl](Capstone/PART-A/Computer.hdl)
 
 The components were tested using the official Nand2Tetris Hardware Simulator.
 
-Tests performed:
+#### Hardware Testing
 
-- CPU Test
-- CPU External Test
-- Memory Test
-- ComputerAdd Test
-- ComputerMax Test
-- ComputerRect Test
+| Test | Result | Evidence |
+| --- | --- | --- |
+| CPU | Successful | [Screenshot](Capstone/PART-A/screenshot/CPU/CPU.png) |
+| CPU External | Successful | [Screenshot](Capstone/PART-A/screenshot/CPU/CPU-External.png) |
+| Memory | Successful | [Screenshot](Capstone/PART-A/screenshot/Memory/Memory.png) |
+| ComputerAdd | Successful | [Screenshot](Capstone/PART-A/screenshot/Computer/ComputerAdd.png) |
+| ComputerMax | Successful | [Screenshot](Capstone/PART-A/screenshot/Computer/ComputerMax.png) |
+| ComputerRect | Successful | [Screenshot](Capstone/PART-A/screenshot/Computer/ComputerRect.png) |
 
 ### Part B — Python Assembler
 
-[View Part B](Capstone/PART-B)
+[View Part B](Capstone/PART-B) | [Python Source Code](Capstone/PART-B/assembler.py)
 
 A custom two-pass assembler developed using Python to convert Hack assembly programs into 16-bit machine language.
 
@@ -110,29 +115,34 @@ Features:
 - Removal of comments and blank lines
 - A-instruction and C-instruction translation
 - Label and symbol resolution
-- Automatic variable address allocation
+- Automatic variable address allocation starting at RAM address 16
 - Generation of `.hack` machine-language files
 - Duplicate-label detection and warning
 
 #### Assembler Testing
 
-| Program | Result |
-| --- | --- |
-| Add.asm | Comparison Successful |
-| Max.asm | Comparison Successful |
-| Rect.asm | Comparison Successful |
-| Pong.asm | Comparison Successful |
-| TestDuplicate.asm | Duplicate-label warning generated |
+| Program | Result | Evidence |
+| --- | --- | --- |
+| Add.asm | Comparison Successful | [Screenshot](Capstone/PART-B/Screenshot/Add_Comparison.png) |
+| Max.asm | Comparison Successful | [Screenshot](Capstone/PART-B/Screenshot/Max_Comparison.png) |
+| Rect.asm | Comparison Successful | [Screenshot](Capstone/PART-B/Screenshot/Rect_Comparison.png) |
+| Pong.asm | Comparison Successful | [Screenshot](Capstone/PART-B/Screenshot/Pong_Comparison.png) |
+| TestDuplicate.asm | Duplicate-label warning generated | [Screenshot](Capstone/PART-B/Screenshot/Assembler_Duplicate_Warning.png) |
+
+#### Personalized Assembler Feature
 
 The duplicate-label warning feature was implemented according to the assigned personal number:
 
-`K = 68`
+- `K = 68`
+- `K mod 3 = 2`
 
-`K mod 3 = 2`
+The assembler displays a warning when the same label is defined more than once and continues generating machine code.
+
+[Assembler Execution Screenshot](Capstone/PART-B/Screenshot/Assembler_Success.png)
 
 ### Part C — Interactive Box Program
 
-[View Part C](Capstone/PART-C)
+[View Part C](Capstone/PART-C) | [Assembly Code](Capstone/PART-C/Box.asm) | [Machine Code](Capstone/PART-C/Box.hack)
 
 An interactive Hack assembly program that displays a black box on the screen whenever a keyboard key is pressed and removes it when the key is released.
 
@@ -145,7 +155,12 @@ An interactive Hack assembly program that displays a black box on the screen whe
 | Ending Row | 87 |
 | Height | 20 pixels |
 | Width | 16 pixels |
+| Words Per Row | 1 |
 | Starting Screen Address | 18560 |
+| Screen Address Calculation | 16384 + (68 × 32) |
+| Width Calculation | 16 × ((68 mod 4) + 1) |
+
+The program continuously monitors keyboard input, writes -1 to draw the black box and writes 0 to erase it.
 
 The program was converted into machine language using the custom Python assembler developed in Part B and tested using the official CPU Emulator.
 
@@ -183,6 +198,15 @@ Nand2Tetris_Sarthak-Gupta/
 │   │   ├── Memory.hdl
 │   │   ├── Computer.hdl
 │   │   └── screenshot/
+│   │       ├── CPU/
+│   │       │   ├── CPU.png
+│   │       │   └── CPU-External.png
+│   │       ├── Computer/
+│   │       │   ├── ComputerAdd.png
+│   │       │   ├── ComputerMax.png
+│   │       │   └── ComputerRect.png
+│   │       └── Memory/
+│   │           └── Memory.png
 │   ├── PART-B/
 │   │   ├── assembler.py
 │   │   ├── Add.asm
@@ -196,10 +220,21 @@ Nand2Tetris_Sarthak-Gupta/
 │   │   ├── TestDuplicate.asm
 │   │   ├── TestDuplicate.hack
 │   │   └── Screenshot/
-│   └── PART-C/
-│       ├── Box.asm
-│       ├── Box.hack
-│       └── Screenshot/
+│   │       ├── Add_Comparison.png
+│   │       ├── Max_Comparison.png
+│   │       ├── Rect_Comparison.png
+│   │       ├── Pong_Comparison.png
+│   │       ├── Assembler_Success.png
+│   │       └── Assembler_Duplicate_Warning.png
+│   ├── PART-C/
+│   │   ├── Box.asm
+│   │   ├── Box.hack
+│   │   └── Screenshot/
+│   │       ├── Box_Key_Pressed.png
+│   │       └── Box_Key_Released.png
+│   └── The_ZOSIMA_Report_Sarthak_Gupta.pdf
+├── Nand2Tetris_Lab1_Project1_Sarthak_Gupta.pdf
+├── Nand2Tetris_Project3_HDL_Code_and_Screenshots_Updated.pdf
 └── README.md
 ```
 
@@ -239,13 +274,28 @@ Run the assembler:
 python assembler.py Add.asm
 ```
 
+Test the duplicate-label warning:
+
+```bash
+python assembler.py TestDuplicate.asm
+```
+
 To assemble the capstone box program:
 
 ```bash
 python assembler.py ../PART-C/Box.asm
 ```
 
-The generated `.hack` file can be executed using the Nand2Tetris CPU Emulator.
+The generated `.hack` files can be executed using the Nand2Tetris CPU Emulator.
+
+## Running the Interactive Box Program
+
+1. Open the official Nand2Tetris CPU Emulator.
+2. Load `Capstone/PART-C/Box.hack`.
+3. Start program execution.
+4. Enable keyboard input.
+5. Press and hold any keyboard key to display the black box.
+6. Release the key to erase the box.
 
 ## Technologies and Tools
 
@@ -262,6 +312,18 @@ The generated `.hack` file can be executed using the Nand2Tetris CPU Emulator.
 
 - [Project 1 Lab Submission](Nand2Tetris_Lab1_Project1_Sarthak_Gupta.pdf)
 - [Project 3 HDL Code and Screenshots](Nand2Tetris_Project3_HDL_Code_and_Screenshots_Updated.pdf)
+- [The ZOSIMA Report — Final Capstone Submission](Capstone/The_ZOSIMA_Report_Sarthak_Gupta.pdf)
+
+## Capstone Completion Status
+
+- [x] Part A — Hardware implementation
+- [x] Part B — Python assembler
+- [x] Add, Max, Rect and Pong comparisons
+- [x] Duplicate-label warning feature
+- [x] Part C — Interactive box program
+- [x] Hardware and software testing screenshots
+- [x] Final ZOSIMA report
+- [x] GitHub repository submission files
 
 ## Author
 
@@ -272,4 +334,3 @@ The generated `.hack` file can be executed using the Nand2Tetris CPU Emulator.
 - University: K.R. Mangalam University
 - Subject: Nand2Tetris – I
 - Personal Number (K): 68
-
