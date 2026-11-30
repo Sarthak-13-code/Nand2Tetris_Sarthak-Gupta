@@ -314,16 +314,20 @@ The generated `.hack` files can be executed using the Nand2Tetris CPU Emulator.
 - [Project 3 HDL Code and Screenshots](Nand2Tetris_Project3_HDL_Code_and_Screenshots_Updated.pdf)
 - [The ZOSIMA Report — Final Capstone Submission](Capstone/The_ZOSIMA_Report_Sarthak_Gupta.pdf)
 
+
 ## Capstone Completion Status
 
-- [x] Part A — Hardware implementation
-- [x] Part B — Python assembler
-- [x] Add, Max, Rect and Pong comparisons
-- [x] Duplicate-label warning feature
-- [x] Part C — Interactive box program
-- [x] Hardware and software testing screenshots
-- [x] Final ZOSIMA report
-- [x] GitHub repository submission files
+- ✅ Part A — Hardware implementation
+- ✅ Part B — Python assembler
+- ✅ Add, Max, Rect and Pong comparisons
+- ✅ Duplicate-label warning feature
+- ✅ Part C — Interactive box program
+- ✅ Hardware and software testing screenshots
+- ✅ Final ZOSIMA report
+- ✅ GitHub repository submission files
+
+**Overall Capstone Status: 100% Completed**
+
 
 ## Author
 
